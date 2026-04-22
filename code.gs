@@ -33,6 +33,24 @@ function doPost(e) {
       return output.setContent(JSON.stringify(res));
     }
     
+    if (action === 'uploadImage') {
+      // Proxy request to pic.in.th to bypass browser CORS
+      var formData = {
+        'key': payload.apiKey,
+        'source': payload.image,
+        'format': 'json'
+      };
+      
+      var options = {
+        'method': 'post',
+        'payload': formData,
+        'muteHttpExceptions': true
+      };
+      
+      var res = UrlFetchApp.fetch('https://pic.in.th/api/1/upload', options);
+      return output.setContent(res.getContentText());
+    }
+    
     return output.setContent(JSON.stringify({ success: false, message: 'Unknown action' }));
   } catch (err) {
     return output.setContent(JSON.stringify({ success: false, message: err.message }));

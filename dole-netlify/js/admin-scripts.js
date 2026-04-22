@@ -152,38 +152,43 @@ async function uploadImagePicInTh(inputEl) {
         return;
     }
 
-    statusEl.innerHTML = '<i class="fas fa-spinner fa-spin"></i> กำลังอัปโหลดรูปภาพ...';
+    statusEl.innerHTML = '<i class="fas fa-spinner fa-spin"></i> กำลังอัปโหลดรูปภาพผ่านตัวกลาง...';
     statusEl.style.color = '#d97706';
 
-    var formData = new FormData();
-    formData.append("key", API_KEY);
-    formData.append("source", file);
-    formData.append("format", "json");
+    var reader = new FileReader();
+    reader.onload = async function (e) {
+        var base64Data = e.target.result.split(',')[1]; // เอาแค่ข้อมูล base64 ไม่เอา header
 
-    try {
-        var response = await fetch("https://pic.in.th/api/1/upload", {
-            method: "POST",
-            body: formData
-        });
-        var data = await response.json();
+        try {
+            var data = await callGasApi('uploadImage', {
+                apiKey: API_KEY,
+                image: base64Data
+            });
 
-        if (data && data.success) {
-            urlInput.value = data.image.url;
-            statusEl.innerHTML = '<i class="fas fa-check-circle"></i> อัปโหลดสำเร็จ! URL พร้อมใช้งาน';
-            statusEl.style.color = '#15803d';
-            showToast("อัปโหลดรูปภาพเสร็จสิ้น", "success");
-        } else {
-            console.error("Upload error:", data);
-            statusEl.innerHTML = '<i class="fas fa-exclamation-circle"></i> อัปโหลดล้มเหลว กรุณาลองใหม่';
+            if (data && data.success) {
+                urlInput.value = data.image.url;
+                statusEl.innerHTML = '<i class="fas fa-check-circle"></i> อัปโหลดสำเร็จ! URL พร้อมใช้งาน';
+                statusEl.style.color = '#15803d';
+                showToast("อัปโหลดรูปภาพเสร็จสิ้น", "success");
+            } else {
+                console.error("Upload error:", data);
+                statusEl.innerHTML = '<i class="fas fa-exclamation-circle"></i> เกิดข้อผิดพลาดจากเซิร์ฟเวอร์ฝากรูป';
+                statusEl.style.color = '#dc2626';
+                showToast("อัปโหลดรูปล้มเหลว", "error");
+            }
+        } catch (err) {
+            console.error(err);
+            statusEl.innerHTML = '<i class="fas fa-exclamation-circle"></i> การเชื่อมต่อล้มเหลว';
             statusEl.style.color = '#dc2626';
-            showToast("อัปโหลดรูปล้มเหลว", "error");
+            showToast("ข้อผิดพลาดเครือข่าย", "error");
         }
-    } catch (err) {
-        console.error(err);
-        statusEl.innerHTML = '<i class="fas fa-exclamation-circle"></i> เกิดข้อผิดพลาดในการเชื่อมต่อเซิร์ฟเวอร์อัปโหลด';
+    };
+    reader.onerror = function () {
+        statusEl.innerHTML = '<i class="fas fa-exclamation-circle"></i> ไม่สามารถอ่านไฟล์ได้';
         statusEl.style.color = '#dc2626';
-        showToast("ข้อผิดพลาดเครือข่าย", "error");
-    }
+    };
+
+    reader.readAsDataURL(file);
 }
 
 // --- Show Project Form ---
