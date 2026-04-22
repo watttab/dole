@@ -1,51 +1,62 @@
 /**
  * =============================================================
- * Free Learning Space — Server-Side (code.gs)
+ * Free Learning Space — Server-Side API (code.gs)
  * =============================================================
- * ฟังก์ชันฝั่ง Server สำหรับจัดการ routing, authentication,
- * และ Firebase configuration อย่างปลอดภัย
+ * ฟังก์ชันฝั่ง Server (REST API) สำหรับ Netlify Frontend
  * =============================================================
  */
 
-/**
- * ฟังก์ชันหลักที่ให้บริการหน้าเว็บ
- * - URL ปกติ → แสดง index.html (หน้าสาธารณะ)
- * - URL?page=admin → แสดง admin.html (หน้า Admin ลับ)
- */
-function doGet(e) {
-  var page = e.parameter.page;
+function doPost(e) {
+  var output = ContentService.createTextOutput();
+  output.setMimeType(ContentService.MimeType.JSON);
   
-  if (page === 'admin') {
-    return HtmlService.createTemplateFromFile('admin').evaluate()
-        .setTitle('Admin — Free Learning Space')
-        .addMetaTag('viewport', 'width=device-width, initial-scale=1.0')
-        .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+  if (!e || !e.postData || !e.postData.contents) {
+    return output.setContent(JSON.stringify({ success: false, message: 'No payload' }));
   }
   
-  return HtmlService.createTemplateFromFile('index').evaluate()
-      .setTitle('Free Learning Space — Wattanapong T.')
-      .addMetaTag('viewport', 'width=device-width, initial-scale=1.0')
-      .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+  try {
+    var payload = JSON.parse(e.postData.contents);
+    var action = payload.action;
+    
+    if (action === 'verifyAdmin') {
+      var res = verifyAdmin(payload.username, payload.password);
+      return output.setContent(JSON.stringify(res));
+    }
+    
+    if (action === 'verifySession') {
+      var res = { isValid: verifySession(payload.token) };
+      return output.setContent(JSON.stringify(res));
+    }
+    
+    if (action === 'adminLogout') {
+      var res = adminLogout(payload.token);
+      return output.setContent(JSON.stringify(res));
+    }
+    
+    return output.setContent(JSON.stringify({ success: false, message: 'Unknown action' }));
+  } catch (err) {
+    return output.setContent(JSON.stringify({ success: false, message: err.message }));
+  }
 }
 
-/**
- * รวมโค้ด HTML/CSS/JS จากไฟล์อื่น เพื่อ include ใน template
- * @param {string} filename ชื่อไฟล์ เช่น 'styles', 'scripts'
- * @returns {string} HTML content
- */
-function include(filename) {
-  return HtmlService.createHtmlOutputFromFile(filename).getContent();
+function doGet(e) {
+  var action = e.parameter.action;
+  
+  var output = ContentService.createTextOutput();
+  output.setMimeType(ContentService.MimeType.JSON);
+  
+  if (action === 'getConfig') {
+    var res = getFirebaseConfig();
+    return output.setContent(JSON.stringify(res));
+  }
+  
+  // Return fallback for direct URL access
+  return output.setContent(JSON.stringify({ success: false, message: "Use POST for actions or provide valid GET action." }));
 }
 
 // =============================================================
-// Firebase Configuration (Secure — Server-side only)
+// Firebase Configuration (Secure)
 // =============================================================
-
-/**
- * ดึง Firebase config จาก Script Properties
- * ข้อมูล API Key จะไม่ถูกเปิดเผยใน source code ฝั่ง client
- * @returns {Object} Firebase configuration object
- */
 function getFirebaseConfig() {
   var props = PropertiesService.getScriptProperties();
   return {
@@ -61,26 +72,17 @@ function getFirebaseConfig() {
 }
 
 // =============================================================
-// Admin Authentication (Secure — Server-side verification)
+// Admin Authentication (Secure)
 // =============================================================
-
-/**
- * ตรวจสอบข้อมูลเข้าสู่ระบบ Admin
- * เปรียบเทียบ username/password กับค่าใน Script Properties
- * @param {string} username
- * @param {string} password
- * @returns {Object} { success: boolean, message: string, token: string }
- */
 function verifyAdmin(username, password) {
   var props = PropertiesService.getScriptProperties();
   var adminUser = props.getProperty('ADMIN_USERNAME') || 'admin';
   var adminPass = props.getProperty('ADMIN_PASSWORD') || 'iydgTvot19';
   
   if (username === adminUser && password === adminPass) {
-    // สร้าง session token แบบง่าย
     var token = Utilities.getUuid();
     var cache = CacheService.getScriptCache();
-    cache.put('admin_session_' + token, 'active', 3600); // หมดอายุ 1 ชั่วโมง
+    cache.put('admin_session_' + token, 'active', 3600);
     
     return {
       success: true,
@@ -96,21 +98,12 @@ function verifyAdmin(username, password) {
   };
 }
 
-/**
- * ตรวจสอบว่า session token ยังใช้งานได้อยู่
- * @param {string} token
- * @returns {boolean}
- */
 function verifySession(token) {
   if (!token) return false;
   var cache = CacheService.getScriptCache();
   return cache.get('admin_session_' + token) === 'active';
 }
 
-/**
- * ออกจากระบบ — ลบ session token
- * @param {string} token
- */
 function adminLogout(token) {
   if (token) {
     var cache = CacheService.getScriptCache();

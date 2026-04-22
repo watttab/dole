@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Free Learning Space — พื้นที่สำหรับแบ่งปันความรู้ สื่อการสอน และผลงานต่างๆ โดย Wattanapong Tabthanee (ครูโอ)">
+    <title>Free Learning Space — Wattanapong T.</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sarabun:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+
+    <!-- Shared Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-spinner"></div>
+        <p class="loading-text">Loading</p>
+    </div>
+
+    <!-- Header -->
+    <header id="site-header" class="site-header">
+        <div class="header-inner">
+            <a class="logo" onclick="scrollToTop()">
+                <img src="https://i.postimg.cc/k4Cqrj9J/1.png" alt="Logo" class="logo-img">
+                <span class="logo-text">Wattanapong T.</span>
+            </a>
+            <nav class="nav-links">
+                <button class="nav-link active" onclick="scrollToSection('hero')" id="nav-home">หน้าแรก</button>
+                <button class="nav-link" onclick="scrollToSection('portfolio')" id="nav-portfolio">ผลงาน</button>
+                <button class="nav-link" onclick="scrollToSection('stats')" id="nav-stats">สถิติ</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="hero">
+            <div class="hero-bg"></div>
+            <div class="hero-content">
+                <img src="https://i.postimg.cc/k4Cqrj9J/1.png" alt="Wattanapong T." class="hero-avatar">
+                <h1 class="hero-title gradient-text">Free Learning Space</h1>
+                <p class="hero-subtitle">โดย Wattanapong Tabthanee (ครูโอ)</p>
+                <p class="hero-desc">พื้นที่สำหรับแบ่งปันความรู้ สื่อการสอน และผลงานต่างๆ ที่ได้สร้างสรรค์ขึ้น</p>
+                <a href="#portfolio" class="hero-cta" onclick="event.preventDefault(); scrollToSection('portfolio');">
+                    <i class="fas fa-th-large"></i>
+                    <span>ดูผลงานทั้งหมด</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- Portfolio Section -->
+        <section id="portfolio" class="section">
+            <div class="section-inner">
+                <div class="section-header reveal">
+                    <span class="section-badge">Portfolio</span>
+                    <h2 class="section-title">ผลงานทั้งหมด</h2>
+                    <p class="section-desc">รวมโปรเจกต์และสื่อการสอนที่น่าสนใจ</p>
+                </div>
+                <div id="portfolio-grid" class="portfolio-grid">
+                    <!-- Projects loaded dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section id="stats" class="section stats-section">
+            <div class="section-inner">
+                <div class="section-header reveal" style="margin-bottom: 40px;">
+                    <span class="section-badge"
+                        style="background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.9);">Statistics</span>
+                    <h2 class="section-title" style="color:white;">สถิติเว็บไซต์</h2>
+                    <p class="section-desc" style="color:rgba(255,255,255,0.5);">ข้อมูลภาพรวมการใช้งาน</p>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card reveal">
+                        <div class="stat-icon"><i class="fas fa-folder-open"></i></div>
+                        <div class="stat-number" id="stat-total">0</div>
+                        <div class="stat-label">ผลงานทั้งหมด</div>
+                    </div>
+                    <div class="stat-card reveal" style="transition-delay:100ms;">
+                        <div class="stat-icon"><i class="fas fa-eye"></i></div>
+                        <div class="stat-number" id="stat-views">0</div>
+                        <div class="stat-label">การเข้าชมทั้งหมด</div>
+                    </div>
+                    <div class="stat-card reveal" style="transition-delay:200ms;">
+                        <div class="stat-icon"><i class="fas fa-calendar-check"></i></div>
+                        <div class="stat-number" id="stat-days">0</div>
+                        <div class="stat-label">วันที่เปิดใช้งาน</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4><i class="fas fa-paper-plane" style="margin-right:8px;"></i>ติดต่อ</h4>
+                    <p><i class="fas fa-envelope" style="margin-right:6px;opacity:0.5;"></i>Wattanapong.t64@gmail.com
+                    </p>
+                </div>
+                <div class="footer-col">
+                    <h4><i class="fas fa-share-alt" style="margin-right:8px;"></i>โซเชียลมีเดีย</h4>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/waritta.tabthanee/" target="_blank" class="social-link"
+                            title="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4><i class="fas fa-info-circle" style="margin-right:8px;"></i>เกี่ยวกับ</h4>
+                    <p>แสดงผลงานและแบ่งปันความรู้เล็กๆ น้อยๆ ที่พอจะมีบ้าง</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Free Learning Space by Wattanapong T. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Project Detail Modal -->
+    <div id="project-modal" class="modal-backdrop">
+        <div class="modal-container">
+            <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+            <img id="modal-img" class="modal-img" src="" alt="">
+            <div class="modal-body">
+                <h2 id="modal-title" class="modal-title"></h2>
+                <p id="modal-desc" class="modal-desc"></p>
+                <div class="text-center">
+                    <a id="modal-link" href="#" target="_blank" class="modal-cta">
+                        <i class="fas fa-external-link-alt"></i>
+                        <span>ดูผลงาน</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="config.js"></script>
+    <script src="js/scripts.js"></script>
+
+    <!-- Page-specific initialization -->
+    <script>
+        // Navigation scroll
+        function scrollToSection(id) {
+            var el = document.getElementById(id);
+            if (el) {
+                el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+            updateActiveNav(id);
+        }
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            updateActiveNav('hero');
+        }
+
+        function updateActiveNav(id) {
+            document.querySelectorAll('.nav-link').forEach(function (btn) {
+                btn.classList.remove('active');
+            });
+            if (id === 'hero') {
+                document.getElementById('nav-home').classList.add('active');
+            } else if (id === 'portfolio') {
+                document.getElementById('nav-portfolio').classList.add('active');
+            } else if (id === 'stats') {
+                document.getElementById('nav-stats').classList.add('active');
+            }
+        }
+
+        // Auto-detect active section on scroll
+        var sections = ['hero', 'portfolio', 'stats'];
+        var navMap = { hero: 'nav-home', portfolio: 'nav-portfolio', stats: 'nav-stats' };
+
+        window.addEventListener('scroll', function () {
+            var scrollPos = window.scrollY + 200;
+            for (var i = sections.length - 1; i >= 0; i--) {
+                var sec = document.getElementById(sections[i]);
+                if (sec && sec.offsetTop <= scrollPos) {
+                    document.querySelectorAll('.nav-link').forEach(function (btn) { btn.classList.remove('active'); });
+                    var navBtn = document.getElementById(navMap[sections[i]]);
+                    if (navBtn) navBtn.classList.add('active');
+                    break;
+                }
+            }
+        });
+
+        // Stats intersection observer for counter animation
+        var statsAnimated = false;
+        var statsObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting && !statsAnimated) {
+                    statsAnimated = true;
+                    renderStats(true);
+                }
+            });
+        }, { threshold: 0.3 });
+
+        var statsSection = document.getElementById('stats');
+        if (statsSection) statsObserver.observe(statsSection);
+
+        // Initialize
+        async function initApp() {
+            try {
+                await initFirebase();
+                await Promise.all([loadProjects(), loadStats()]);
+                incrementViews();
+                renderPortfolio();
+                renderStats(false);
+                initScrollReveal();
+                initHeaderScroll();
+            } catch (e) {
+                console.error('Init error:', e);
+            }
+            hideLoading();
+        }
+
+        document.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+
+</html>
